@@ -1,7 +1,14 @@
-npx create-next-app@latest buildsell --ts --tailwind --app --eslint --no-src-dir --import-alias "@/*"
-Copier ces fichiers dedans (ne pas écraser app/blog), puis :
-npm i cobe@^0.6.3 @supabase/supabase-js stripe
-cp .env.example .env.local ; exécuter supabase/schema.sql
-stripe listen --forward-to localhost:3000/api/webhooks/stripe
+# Lancer en local
+npm install
+cp .env.example .env.local   # puis remplir les clés
 npm run dev
-Supabase > Auth > URL : autoriser http://localhost:3000/dashboard
+stripe listen --forward-to localhost:3000/api/webhooks/stripe
+
+# Supabase
+Exécuter supabase/schema.sql. Auth > URL Configuration : autoriser <votre domaine>/dashboard
+
+# Vercel
+Ces fichiers vont à la racine du dépôt (Root Directory : ./).
+Ajouter les variables de .env.example dans Settings > Environment Variables, puis redéployer.
+Webhook Stripe : https://<votre domaine>/api/webhooks/stripe
+  événements : checkout.session.completed, checkout.session.async_payment_succeeded

@@ -16,10 +16,12 @@ export default function Home() {
   useEffect(() => { try { setDraft(JSON.parse(localStorage.getItem("draft") ?? "null")); } catch {} }, []);
   const search = async () => {
     setMsg("Recherche en cours…");
+    try {
     const r = await fetch(`/api/search?city=${encodeURIComponent(city)}`);
     const d = await r.json();
     setList(r.ok ? d : []);
     setMsg(!r.ok ? d.error : d.length ? "" : "Aucun résultat. Vérifie l’orthographe exacte de la ville.");
+    } catch { setMsg("La recherche a échoué. Réessaie dans un instant."); }
   };
   return <main className="bg-white text-black">
     <nav className="flex justify-between p-5 font-semibold"><span>BuildSell MVP</span><span className="flex gap-4"><Link href="/blog">Blog</Link><Link href="/dashboard">Mes contacts</Link></span></nav>
