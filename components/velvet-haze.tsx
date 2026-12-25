@@ -267,7 +267,7 @@ void main(){
   col += uSilverColor * lobe(q, vec2(0.67, 0.53), vec2(0.13, 0.05)) * 0.14 * uExposure;
 
   // The bottom of the frame is unlit film.
-  col = mix(col, uInkColor, smoothstep(0.62, 0.92, uv.y) * 0.8);
+  col = mix(col, uInkColor, smoothstep(0.62, 0.92, uv.y) * 0.15);
 
   // ---- lamp, ring, vignette ------------------------------------------------
   col += uSilverColor * (fall * 0.08 * uLampOn + ring * 0.07);

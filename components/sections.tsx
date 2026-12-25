@@ -1,5 +1,8 @@
 "use client";
 import { useState } from "react";
+import { ChapterPlayer } from "./ui/chapter-player";
+import { LogoMarquee } from "./ui/logo-marquee";
+import brands from "./brands.json";
 
 function Net() {
   const p = Array.from({ length: 55 }, (_, i) => [(i * 61.803) % 100, (i * 41.42 + i * i * 7.3) % 100]);
@@ -9,25 +12,28 @@ function Net() {
   </svg>;
 }
 
-const tabs = [
-  ["Tu cherches", "Tape une ville. La liste montre les commerces sans site renseigné.", "Ville : Lyon"],
-  ["Tu prévisualises", "L’IA rédige une page à son nom et un premier message.", "La Fournée, à Lyon"],
-  ["Tu contactes", "Tu débloques ses coordonnées, puis tu proposes ton prix.", "WhatsApp, téléphone, email"],
-];
+const screens = [["Recherche", "Ville : Lyon"], ["Aperçu", "La Fournée, pain au levain"], ["Message", "Bonjour, je vous montre votre futur site ?"], ["Contact", "WhatsApp, téléphone, email"]];
+const chapters = screens.map(([label], i) => ({ label, start: i * 4 }));
 export function HowItWorks() {
   const [t, setT] = useState(0);
-  return <section id="comment" className="relative overflow-hidden bg-gradient-to-b from-white via-[#1d45d8] via-25% to-[#050818] px-6 pb-24 pt-44 text-center text-white">
+  return <section id="comment" className="relative overflow-hidden bg-gradient-to-b from-white via-[#1d45d8] via-25% to-[#050818] px-4 pb-24 pt-44 text-center text-white">
     <Net />
-    <div className="relative mx-auto max-w-4xl space-y-8">
+    <div className="relative mx-auto max-w-3xl space-y-8">
       <h2 className="text-4xl font-bold tracking-tight sm:text-6xl">De la ville au premier message</h2>
-      <div className="grid grid-cols-3 gap-2">{tabs.map(([n], i) => <button key={n} aria-pressed={t === i} onClick={() => setT(i)} className={`border-t-4 pt-3 font-semibold ${t === i ? "border-blue-400" : "border-white/20 text-white/50"}`}>{n}</button>)}</div>
-      <div className="rounded-3xl bg-gradient-to-b from-white to-blue-200 p-8 text-[#090d1c] shadow-2xl sm:p-14">
-        <p className="ml-auto w-fit rounded-full bg-neutral-200 px-3 py-1 text-xs">Exemple</p>
-        <p className="mx-auto my-8 max-w-md rounded-2xl bg-white p-5 text-2xl font-bold shadow-xl">{tabs[t][2]}</p>
-        <p className="text-lg">{tabs[t][1]}</p>
-      </div>
+      <ChapterPlayer brand="MakeSell" chapters={chapters} duration={16} onChapterChange={setT} ariaLabel="Démonstration de MakeSell" font="inherit"
+        background={["#050818", "#0a1a5c", "#0a45ff", "#8aa8ff", "#eef2ff"]} backgroundRight="#1b35a0" accent="#0a45ff" accentLine="#dbe6ff" tabActive="#050818" tick="rgba(5,8,40,.35)"
+        edgeColors={Array.from({ length: 12 }, (_, i) => ["#0a45ff", "#8aa8ff", "#dbe6ff"][i % 3])}>
+        <div className="grid h-full place-items-center bg-[#050818] [container-type:inline-size]">
+          <p className="max-w-[80%] rounded-2xl bg-white px-[5cqw] py-[3cqw] text-[5cqw] font-bold leading-tight text-[#090d1c]">{screens[t][1]}</p>
+        </div>
+      </ChapterPlayer>
+      <div className="flex items-center justify-between text-sm"><span>Démonstration d’exemple</span><a href="#recherche" className="rounded-full border-2 border-dashed border-white bg-[#050818] px-5 py-3 font-bold">Essayer avec ma ville</a></div>
     </div>
   </section>;
+}
+
+export function Logos() {
+  return <div className="bg-white py-8 text-center"><p className="text-sm text-neutral-500">Paiements et outils de MakeSell</p><LogoMarquee logos={brands} /></div>;
 }
 
 const features = [

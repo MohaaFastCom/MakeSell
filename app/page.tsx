@@ -4,7 +4,8 @@ import { useEffect, useState } from "react";
 import { House as Home_, Route, Tag, User } from "lucide-react";
 import { NavBar } from "@/components/navbar";
 import VelvetHaze from "@/components/velvet-haze";
-import { HowItWorks, Features } from "@/components/sections";
+import Footer from "@/components/footer";
+import { HowItWorks, Features, Logos } from "@/components/sections";
 import { Globe } from "@/components/globe";
 import { CardDeal } from "@/components/card-deal";
 import { StepStack } from "@/components/step-stack";
@@ -34,12 +35,15 @@ export default function Home() {
   };
   return <main className="bg-white text-foreground">
     <NavBar items={nav} />
-    <section id="recherche" className="relative overflow-hidden bg-[#050818] text-center text-white">
-      <div className="absolute inset-0"><VelvetHaze height="100%" interactive={false} params={{ inkColor: "#07103a", shadowColor: "#030617", violetColor: "#0a45ff", lavenderColor: "#5b82ff", silverColor: "#a9bdff", emberColor: "#1b35a0" }} /></div>
+    <section id="recherche" className="relative flex min-h-[100svh] flex-col overflow-hidden bg-[#050818] text-center text-white">
+      <div className="absolute inset-0"><VelvetHaze height="100%" interactive={false} params={{ inkColor: "#07103a", shadowColor: "#030617", violetColor: "#0a45ff", lavenderColor: "#3560f0", silverColor: "#5277f5", fold: 1.25, shadow: 0.25, vignette: 0.2, emberColor: "#1b35a0" }} /></div>
       <div className="absolute left-4 top-4 rounded-2xl bg-white px-4 py-3">{logo}</div>
       <div className="relative mx-auto max-w-4xl space-y-6 px-6 pt-32">
         <p className="mx-auto w-fit rounded-full border border-white/30 bg-white/10 px-4 py-2 text-sm">Commerces trouvés dans OpenStreetMap</p>
-        <h1 className="text-5xl font-bold tracking-tight sm:text-7xl">Trouve le commerce sans site. <span className="text-blue-300">Montre-lui le sien.</span></h1>
+        <h1 className="text-5xl font-bold tracking-tight sm:text-7xl">Trouve le commerce sans site.<br />
+          <span className="relative inline-block italic text-blue-200">Montre-lui le sien.
+            <svg aria-hidden="true" viewBox="0 0 400 26" preserveAspectRatio="none" className="absolute -bottom-3 left-0 h-5 w-full"><path pathLength="1" className="draw" d="M4 14C90 5 230 4 374 9c16 1 12 9-10 8M40 23c90-7 200-7 290-3" fill="none" stroke="#9be86a" strokeWidth="4" strokeLinecap="round" /></svg>
+          </span></h1>
         <p className="text-lg text-blue-100">Tape une ville, choisis un commerce, regarde son aperçu. Tu paies seulement pour le contacter.</p>
         <div className="mx-auto flex max-w-xl gap-2 rounded-2xl bg-white p-2 text-foreground shadow-2xl">
           <input aria-label="Ville" placeholder="Ex. Lyon" value={city} onChange={e => setCity(e.target.value)} onKeyDown={e => e.key === "Enter" && search()} className="min-w-0 flex-1 px-3" />
@@ -48,9 +52,9 @@ export default function Home() {
         <p role="status">{msg}</p>
         <div className="grid gap-3 text-left text-foreground sm:grid-cols-3">{list.map(b => <div key={b.slug} className="rounded-2xl bg-white"><BusinessCard {...b} /></div>)}</div>
       </div>
-      <div className="relative h-[480px] overflow-hidden"><Globe /></div>
+      <div className="relative mt-auto h-[44svh] min-h-[380px] overflow-hidden"><Globe /></div>
     </section>
-    <p className="px-6 py-8 text-center font-semibold text-neutral-500">Paiement sécurisé par Stripe : Visa, Mastercard, Apple Pay</p>
+    <Logos />
     <HowItWorks />
     <div className="bg-[#050818] text-white">
       <h2 className="px-6 pt-10 text-center text-4xl font-bold">Quels commerces chercher ?</h2>
@@ -59,7 +63,7 @@ export default function Home() {
     </div>
     <Features />
     <div id="tarifs"><PricingFaq /></div>
-    <footer className="flex flex-col items-center gap-3 border-t px-6 pb-40 pt-12">{logo}<Link href="/blog">Blog</Link><p className="text-sm text-neutral-500">Données © contributeurs OpenStreetMap</p></footer>
+    <Footer />
     {draft && <div className="fixed bottom-24 left-1/2 z-40 flex w-max max-w-[95vw] -translate-x-1/2 items-center gap-4 rounded-2xl border bg-white p-3 shadow-2xl md:bottom-4">
       <div><b>Reprends où tu en étais</b><p className="text-sm text-neutral-500">{draft.name}</p>
         <button className="text-sm underline" onClick={() => { localStorage.removeItem("draft"); setDraft(null); }}>Recommencer</button></div>
